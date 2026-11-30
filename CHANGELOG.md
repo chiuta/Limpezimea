@@ -1,5 +1,10 @@
 # Jurnal de modificări — Limpezimea
 
+## 2.3.4 — 2026-11-29
+
+- Meta Open Graph / Twitter complete: `og:url`, `og:image` (+ tip, dimensiuni, text alternativ) și `twitter:card=summary_large_image`. Coperta `og-image.png` (1200×630) se generează din datele paginii (titlu, autor, descriere, limbi) cu `scripts/make-og.mjs`; nu conține nimic în afara lor. Imaginea se vede doar după publicare la adresa din `og:image`; previzualizările din rețele nu au fost verificate.
+- Test nou în `tests/meta.test.mjs` pentru etichetele și fișierul imagine.
+
 ## 2.3.3 — 2026-11-20
 
 - fff-kit 1.8.1: când `localStorage`/`sessionStorage` aruncă sau lipsesc (cookie-uri și date de site blocate, WebView fără stocare, `<iframe sandbox>`), kitul pune în loc o stocare în memorie, iar pagina pornește în loc să se oprească; datele nu se păstrează după închiderea paginii
