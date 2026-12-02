@@ -97,7 +97,7 @@ fff-kit 1.1.2: PBKDF2 600 000 iterációval, clickjacking elleni védelem.
 Alexio — Alexandru-Ionuț Chiuță. Kapcsolat: alexio@trom.tf
 
 ## Összefoglaló
-A Limpezimea („Tisztaság”) Alexandru-Ionuț Chiuță sci-fi regénye, offline olvasókiadásként egyetlen HTML-fájlba csomagolva, nyolc nyelven (RO, EN, FR, IT, ES, PT, DE, HU), részben MI-támogatással (Claude) írt kritikai apparátussal. Funkciók: párhuzamos nyelvek, témák, keresés, könyvjelzők és jegyzetek, hangtáj, fókusz mód. Nincsenek hálózati kérések; a beállítások a localStorage-ban tárolódnak (`limp.*`). MIT-licenc.
+A Limpezimea („Tisztaság”) Alexandru-Ionuț Chiuță sci-fi regénye, offline olvasókiadásként egyetlen HTML-fájlba csomagolva, nyolc nyelven (RO, EN, FR, IT, ES, PT, DE, HU), részben MI-támogatással (Claude) írt kritikai apparátussal. Funkciók: párhuzamos nyelvek, témák, keresés, könyvjelzők és jegyzetek, hangtáj, fókusz mód. Nincsenek hálózati kérések; a beállítások a localStorage-ban tárolódnak (`limp.*`). Apache-2.0-licenc.
 
 ### 1.2.5 — 2026-10-22
 - Mobil: a felület minden 12 px alatti felirata és gombja (kb. 45 szabály: eszköztár, tartalomjegyzék, fejezetidők, nyelvgombok, jegyzetek, értesítés) legalább 12 px lett; a „olvasás kezdése” hivatkozás nagyobb érintési felületű. A betűméret-vezérlők (A−/A+) már megvoltak.

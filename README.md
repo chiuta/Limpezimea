@@ -122,7 +122,7 @@ Alexio — Alexandru-Ionuț Chiuță. Contact: alexio@trom.tf
 
 ## Summary
 
-Limpezimea is a science-fiction novel by Alexandru-Ionuț Chiuță, packaged as an offline reading edition in a single HTML file, in eight languages (RO, EN, FR, IT, ES, PT, DE, HU), with a critical apparatus partly written with AI assistance (Claude). Features: parallel languages, themes, search, bookmarks and notes, soundscape, focus mode. No network requests; preferences are kept in localStorage (`limp.*`). MIT licence.
+Limpezimea is a science-fiction novel by Alexandru-Ionuț Chiuță, packaged as an offline reading edition in a single HTML file, in eight languages (RO, EN, FR, IT, ES, PT, DE, HU), with a critical apparatus partly written with AI assistance (Claude). Features: parallel languages, themes, search, bookmarks and notes, soundscape, focus mode. No network requests; preferences are kept in localStorage (`limp.*`). Apache-2.0 licence.
 
 ### 1.2.5 — 2026-10-22
 - Mobile: all interface captions and buttons that were below 12 px (about 45 rules: toolbar, table of contents, chapter times, language buttons, footnotes, toast) are now at least 12 px; the "begin reading" link has a larger tap area. The reader's text-size controls (A−/A+) were already present.
