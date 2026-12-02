@@ -52,7 +52,7 @@ Descărcați `index.html` (circa 2,6 MB) și deschideți-l în browser; nu neces
 
 ## Licență
 
-MIT — vezi fișierul LICENSE
+Apache-2.0 — vezi fișierul LICENSE
 
 ## Audit
 
@@ -126,7 +126,7 @@ Alexio — Alexandru-Ionuț Chiuță. Contact: alexio@trom.tf
 
 ## Rezumat
 
-Limpezimea este un roman științifico-fantastic de Alexandru-Ionuț Chiuță, ambalat ca ediție de lectură offline într-un singur fișier HTML, în opt limbi (RO, EN, FR, IT, ES, PT, DE, HU), cu un aparat critic scris parțial cu asistență AI (Claude). Funcții: limbi paralele, teme, căutare, semne de carte și notițe, peisaj sonor, mod de concentrare. Fără cereri de rețea; preferințele se păstrează în localStorage (`limp.*`). Licență MIT.
+Limpezimea este un roman științifico-fantastic de Alexandru-Ionuț Chiuță, ambalat ca ediție de lectură offline într-un singur fișier HTML, în opt limbi (RO, EN, FR, IT, ES, PT, DE, HU), cu un aparat critic scris parțial cu asistență AI (Claude). Funcții: limbi paralele, teme, căutare, semne de carte și notițe, peisaj sonor, mod de concentrare. Fără cereri de rețea; preferințele se păstrează în localStorage (`limp.*`). Licență Apache-2.0.
 
 ### 1.2.5 — 2026-10-22
 - Mobil: toate legendele și butoanele din interfață care aveau sub 12 px (aproximativ 45 de reguli: bară de instrumente, cuprins, durate de capitole, butoane de limbă, note, notificare) au acum minimum 12 px; linkul „începe lectura” are o zonă de atingere mai mare. Controalele de mărime a textului (A−/A+) existau deja.

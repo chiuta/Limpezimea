@@ -49,7 +49,7 @@ Descargue `index.html` (unos 2,6 MB) y ábralo en el navegador; no requiere inte
 
 ## Licencia
 
-MIT — véase el archivo LICENSE
+Apache-2.0 — véase el archivo LICENSE
 
 ## Auditoría
 
@@ -98,7 +98,7 @@ Alexio — Alexandru-Ionuț Chiuță. Contacto: alexio@trom.tf
 
 ## Resumen
 
-Limpezimea («Limpidez») es una novela de ciencia ficción de Alexandru-Ionuț Chiuță, empaquetada como una edición de lectura sin conexión en un único archivo HTML, en ocho idiomas (RO, EN, FR, IT, ES, PT, DE, HU), con un aparato crítico escrito en parte con ayuda de IA (Claude). Funciones: idiomas en paralelo, temas, búsqueda, marcadores y notas, paisaje sonoro, modo enfoque. Sin solicitudes de red; preferencias guardadas en localStorage (`limp.*`). Licencia MIT.
+Limpezimea («Limpidez») es una novela de ciencia ficción de Alexandru-Ionuț Chiuță, empaquetada como una edición de lectura sin conexión en un único archivo HTML, en ocho idiomas (RO, EN, FR, IT, ES, PT, DE, HU), con un aparato crítico escrito en parte con ayuda de IA (Claude). Funciones: idiomas en paralelo, temas, búsqueda, marcadores y notas, paisaje sonoro, modo enfoque. Sin solicitudes de red; preferencias guardadas en localStorage (`limp.*`). Licencia Apache-2.0.
 
 ### 1.2.5 — 2026-10-22
 - Móvil: todos los subtítulos y botones de la interfaz que estaban por debajo de 12 px (unas 45 reglas: barra de herramientas, índice, duraciones de capítulos, botones de idioma, notas, notificación) pasan a un mínimo de 12 px; el enlace «empezar a leer» tiene un área táctil mayor. Los controles de tamaño de texto (A−/A+) ya existían.
