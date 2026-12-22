@@ -19,13 +19,13 @@
     "limpezimea.theme",
     "limpezimea.unlocked"
   ],
-  "sizeBytes": 3609246,
-  "sha256": "60368ed49bf44849a6a8b43c18dd35730978e5e6fa44694cfbf0a5beaefcd8da",
+  "sizeBytes": 3611684,
+  "sha256": "1b9a6a9404b6dd873ac42de7e8a99900f5080516ae2ee8e9d8ad1aab77082ca0",
   "csp": {
     "present": true,
     "directives": {
       "default-src": "'none'",
-      "script-src": "sha256×7",
+      "script-src": "sha256×8",
       "style-src": "'unsafe-inline'",
       "img-src": "'self' data: blob:",
       "media-src": "data: blob:",
