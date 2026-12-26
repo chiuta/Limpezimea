@@ -2,8 +2,8 @@
   "schema": 1,
   "slug": "limpezimea",
   "name": "Limpezimea — roman · Alexandru-Ionuț Chiuță",
-  "version": "2.3.4",
-  "updated": "2026-11-30",
+  "version": "2.4.0",
+  "updated": "2026-12-26",
   "description": "Roman SF în opt limbi (RO·EN·FR·IT·ES·PT·DE·HU) despre o recordistă, un tău care mănâncă sunetul și amintirea, și grăuntele care e sufletul.",
   "egress": [],
   "permissions": [
@@ -19,8 +19,8 @@
     "limpezimea.theme",
     "limpezimea.unlocked"
   ],
-  "sizeBytes": 3617999,
-  "sha256": "001e72ddcf17af3ce7e52130b040b6d352e0462c179021a1683d78d425c0e303",
+  "sizeBytes": 3618678,
+  "sha256": "2e98b3414873a81e9475d3ed5042b1ed945c9911ff3edfdf3c888022a84ccbae",
   "csp": {
     "present": true,
     "directives": {
