@@ -7218,7 +7218,7 @@ dialog.fff-p2p .fff-p2p-warn{background:#3b2f0e;color:#ffe9b0;border-color:#d9a4
 ;(function(){var T=window.FFF&&window.FFF.texturi;if(T&&T.configure)T.configure({"m":"jade","a":0.6,"seed":7});})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xfi2lWpNsue3ofcSa6nKIqNj6Ud5N0Nl6+HJdsYSgNY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-YOXtliafEo00eCEz5wBztZGe8AQywGmkcA1G7T2Ab2A=' 'sha256-tokHbQkyn6E8sCZQuvV9YXu77X11rQw3Ig2yqBmoKYY=' 'sha256-fWhqFGl6ojZ7M34kqqZt4n3qFP2hJnEsmN64QGuvKzo=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-ckAl9e+r9cN8bJmUOp+pbRvzYTO2DqgWTyjBozTbWkQ=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xfi2lWpNsue3ofcSa6nKIqNj6Ud5N0Nl6+HJdsYSgNY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-YOXtliafEo00eCEz5wBztZGe8AQywGmkcA1G7T2Ab2A=' 'sha256-tokHbQkyn6E8sCZQuvV9YXu77X11rQw3Ig2yqBmoKYY=' 'sha256-fWhqFGl6ojZ7M34kqqZt4n3qFP2hJnEsmN64QGuvKzo=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-aS1iEEKQubqk6DBWbSJLjNNlny0v8hRCaPnd6DZjBIQ=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests">
 <title>Limpezimea — roman · Alexandru-Ionuț Chiuță</title>
 <meta name="description" content="Roman SF în opt limbi (RO·EN·FR·IT·ES·PT·DE·HU) despre o recordistă, un tău care mănâncă sunetul și amintirea, și grăuntele care e sufletul.">
 <link rel="canonical" href="https://limpezimea.chiuta.ro/">
@@ -12362,7 +12362,18 @@ try{var r=document.documentElement,s=localStorage;r.classList.add('has-js');if(s
       if(code && navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(code).then(function(){ announce(L3('Reglaje exportate — fișier descărcat și cod copiat','Settings exported — file downloaded and code copied','Réglages exportés — fichier téléchargé et code copié','Impostazioni esportate — file scaricato e codice copiato','Ajustes exportados — archivo descargado y código copiado','Definições exportadas — ficheiro descarregado e código copiado','Einstellungen exportiert — Datei heruntergeladen und Code kopiert','Beállítások exportálva — a fájl letöltve, a kód vágólapra másolva')); },function(){ announce(L3('Reglaje exportate — fișier descărcat','Settings exported — file downloaded','Réglages exportés — fichier téléchargé','Impostazioni esportate — file scaricato','Ajustes exportados — archivo descargado','Definições exportadas — ficheiro descarregado','Einstellungen exportiert — Datei heruntergeladen','Beállítások exportálva — a fájl letöltve')); }); }
       else announce(L3('Reglaje exportate — fișier descărcat','Settings exported — file downloaded','Réglages exportés — fichier téléchargé','Impostazioni esportate — file scaricato','Ajustes exportados — archivo descargado','Definições exportadas — ficheiro descarregado','Einstellungen exportiert — Datei heruntergeladen','Beállítások exportálva — a fájl letöltve'));
     }
-    function applyState(obj){ if(!obj||!obj.d) return false; var n=0; STATE_KEYS.forEach(function(k){ var v=obj.d[k]; if(typeof v!=='string') v=obj.d[k.replace(/^limpezimea\./,'limpezimea.')]; /* coduri/fișiere exportate înainte de kit 1.2.0 */ if(typeof v==='string'){ store.set(k,v); n++; } }); return n>0; }
+    function applyState(obj){ if(!obj||!obj.d) return false; var n=0; STATE_KEYS.forEach(function(k){ var v=obj.d[k]; if(typeof v!=='string') v=obj.d[k.replace(/^limpezimea\./,'limpezimea.')]; /* coduri/fișiere exportate înainte de kit 1.2.0 */ if(typeof v==='string'){ store.set(k,mergeState(k,v)); n++; } }); return n>0; }
+    /* semnele și notele se unesc cu cele existente, nu le înlocuiesc */
+    function mergeState(k,v){
+      if(k!=='limpezimea.marks'&&k!=='limpezimea.notes') return v;
+      try{
+        var a=JSON.parse(store.get(k)||'null'), b=JSON.parse(v);
+        if(!a) return v;
+        if(k==='limpezimea.marks') return JSON.stringify(a.concat(b.filter(function(x){ return a.indexOf(x)<0; })));
+        Object.keys(b).forEach(function(i){ if(!a[i]) a[i]=b[i]; else if(a[i]!==b[i] && String(a[i]).indexOf(b[i])<0) a[i]=a[i]+'\n— '+b[i]; });
+        return JSON.stringify(a);
+      }catch(e){ return store.get(k)||v; }
+    }
     async function importState(){
       var code=await FFF.dialog.prompt(L3('Lipește codul de reglaje (sau lasă gol pentru a alege un fișier .json):','Paste the settings code (or leave empty to choose a .json file):','Collez le code de réglages (ou laissez vide pour choisir un fichier .json) :','Incolla il codice delle impostazioni (o lascia vuoto per scegliere un file .json):','Pega el código de ajustes (o déjalo vacío para elegir un archivo .json):','Cola o código de definições (ou deixa vazio para escolher um ficheiro .json):','Einstellungscode einfügen (oder leer lassen, um eine .json-Datei zu wählen):','Illessze be a beállítási kódot (vagy hagyja üresen, és válasszon .json fájlt):'),'');
       if(code===null) return;
@@ -13088,7 +13099,7 @@ try{var r=document.documentElement,s=localStorage;r.classList.add('has-js');if(s
     /* ---------- REVEAL (fail-open) ---------- */
     var revEls=$all('[data-rev]'), ioFired=false;
     if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(ents){ ioFired=true; ents.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} }); },{rootMargin:'0px 0px -8% 0px',threshold:.04});
+      var io=new IntersectionObserver(function(ents){ ioFired=true; ents.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} }); },{rootMargin:'0px 0px -8% 0px',threshold:0}); /* prag 0: un capitol mult mai înalt decât ecranul nu atinge niciodată un procent */
       revEls.forEach(function(el){ io.observe(el); });
     } else { revEls.forEach(function(el){el.classList.add('in');}); }
     function revealAll(){ revEls.forEach(function(el){el.classList.add('in');}); }
